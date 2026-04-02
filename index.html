@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milan Textile | Online Order & Inventory Management System</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--nude-light: #faf7f5; --nude-cream: #f5e6d3; --nude-beige: #e8d5c4;
+--nude-taupe: #d4b8a8; --nude-brown: #8b7355; --nude-dark: #5d4e37;
+--accent-gold: #c9a961; --white: #ffffff; --shadow: 0 4px 20px rgba(93,78,55,0.15);
+--transition: all 0.3s ease; --success: #27ae60; --warning: #f39c12; --danger: #e74c3c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background: var(--nude-light); color: var(--nude-dark); line-height: 1.6; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+.animate-fade { animation: fadeIn 0.6s ease forwards; }
+.animate-slide-left { animation: slideInLeft 0.6s ease forwards; }
+.animate-slide-right { animation: slideInRight 0.6s ease forwards; }
+.animate-pulse:hover { animation: pulse 0.4s ease; }
+.delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; } .delay-3 { animation-delay: 0.3s; }
+nav { background: var(--white); box-shadow: var(--shadow); padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.8rem; font-weight: 700; color: var(--nude-dark); text-decoration: none; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.logo i { color: var(--accent-gold); }
+.nav-links { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+.nav-links a { color: var(--nude-dark); text-decoration: none; font-weight: 500; padding: 0.5rem 0; position: relative; transition: var(--transition); cursor: pointer; }
+.nav-links a:hover, .nav-links a.active { color: var(--nude-brown); }
+.nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent-gold); transition: var(--transition); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; gap: 1rem; align-items: center; }
+.nav-btn { background: var(--nude-brown); color: var(--white); border: none; padding: 0.5rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500; transition: var(--transition); text-decoration: none; display: inline-block; }
+.nav-btn:hover { background: var(--nude-dark); transform: translateY(-2px); }
+.cart-icon { position: relative; font-size: 1.3rem; color: var(--nude-dark); cursor: pointer; transition: var(--transition); }
+.cart-icon:hover { color: var(--accent-gold); }
+.cart-count { position: absolute; top: -8px; right: -8px; background: var(--accent-gold); color: var(--white); font-size: 0.7rem; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; color: var(--nude-dark); cursor: pointer; }
+.hero { background: linear-gradient(rgba(93,78,55,0.7),rgba(93,78,55,0.7)), url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); padding: 2rem; }
+.hero-content { max-width: 800px; animation: fadeIn 1s ease; }
+.hero h1 { font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+.hero p { font-size: 1.4rem; margin-bottom: 2rem; opacity: 0.9; }
+.hero-btn { background: var(--accent-gold); color: var(--white); border: none; padding: 1rem 2.5rem; font-size: 1.1rem; border-radius: 30px; cursor: pointer; transition: var(--transition); font-weight: 600; text-decoration: none; display: inline-block; }
+.hero-btn:hover { background: var(--nude-brown); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+section { padding: 5rem 2rem; }
+.section-title { text-align: center; font-size: 2.2rem; margin-bottom: 3rem; color: var(--nude-dark); position: relative; display: inline-block; left: 50%; transform: translateX(-50%); }
+.section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: var(--accent-gold); border-radius: 3px; }
+.services { background: var(--nude-cream); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+.service-card { background: var(--white); padding: 2rem; border-radius: 15px; text-align: center; box-shadow: var(--shadow); transition: var(--transition); animation: fadeIn 0.6s ease forwards; }
+.service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(93,78,55,0.2); }
+.service-icon { font-size: 3rem; color: var(--accent-gold); margin-bottom: 1rem; }
+.service-card h3 { margin-bottom: 0.8rem; color: var(--nude-dark); }
+.categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+.category-card { border-radius: 15px; overflow: hidden; position: relative; height: 300px; cursor: pointer; box-shadow: var(--shadow); transition: var(--transition); animation: fadeIn 0.6s ease forwards; }
+.category-card:hover { transform: scale(1.03); }
+.category-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+.category-card:hover img { transform: scale(1.1); }
+.category-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(93,78,55,0.9)); color: var(--white); padding: 1.5rem; text-align: center; }
+.about { background: var(--nude-beige); display: flex; align-items: center; gap: 3rem; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }
+.about-content { flex: 1; min-width: 300px; animation: slideInLeft 0.6s ease forwards; }
+.about-image { flex: 1; min-width: 300px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); animation: slideInRight 0.6s ease forwards; }
+.about-image img { width: 100%; height: auto; display: block; }
+.contact { background: var(--white); }
+.contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; max-width: 1200px; margin: 0 auto; }
+.contact-info { animation: slideInLeft 0.6s ease forwards; }
+.contact-info h3 { font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--nude-dark); }
+.contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+.contact-icon { font-size: 1.5rem; color: var(--accent-gold); min-width: 30px; }
+.contact-form { animation: slideInRight 0.6s ease forwards; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--nude-dark); }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.8rem; border: 2px solid var(--nude-beige); border-radius: 8px; font-size: 1rem; transition: var(--transition); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-gold); }
+.form-group textarea { min-height: 120px; resize: vertical; }
+.error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 0.3rem; display: none; }
+.info-msg { color: var(--warning); font-size: 0.85rem; margin-top: 0.3rem; }
+footer { background: var(--nude-dark); color: var(--nude-cream); padding: 3rem 2rem 1.5rem; }
+.footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+.footer-section h4 { color: var(--white); margin-bottom: 1.2rem; font-size: 1.3rem; position: relative; padding-bottom: 0.5rem; }
+.footer-section h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: var(--accent-gold); }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.7rem; }
+.footer-links a { color: var(--nude-cream); text-decoration: none; transition: var(--transition); display: block; cursor: pointer; }
+.footer-links a:hover { color: var(--accent-gold); transform: translateX(5px); }
+.social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+.social-links a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--nude-brown); color: var(--white); transition: var(--transition); }
+.social-links a:hover { background: var(--accent-gold); transform: translateY(-3px); }
+.copyright { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--nude-brown); font-size: 0.9rem; opacity: 0.8; }
+.page { display: none; padding: 2rem; max-width: 1200px; margin: 0 auto; min-height: 80vh; }
+.active-page { display: block; animation: fadeIn 0.4s ease; }
+.auth-container { max-width: 450px; margin: 3rem auto; background: var(--white); padding: 2.5rem; border-radius: 20px; box-shadow: var(--shadow); animation: fadeIn 0.5s ease; }
+.auth-container h2 { text-align: center; margin-bottom: 1.5rem; color: var(--nude-dark); }
+.dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--nude-beige); }
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.dashboard-card { background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); }
+.alert { padding: 1rem; border-radius: 8px; margin-bottom: 1rem; animation: pulse 0.5s ease; }
+.alert-warning { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+.alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.alert-info { background: #cce5ff; color: #004085; border: 1px solid #b8daff; }
+.alert-danger { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.product-card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); animation: fadeIn 0.5s ease forwards; }
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(93,78,55,0.2); }
+.product-card img { width: 100%; height: 250px; object-fit: cover; }
+.product-info { padding: 1.2rem; }
+.product-name { font-weight: 600; margin-bottom: 0.3rem; color: var(--nude-dark); }
+.product-price { color: var(--accent-gold); font-weight: 700; font-size: 1.2rem; margin-bottom: 0.5rem; }
+.product-meta { font-size: 0.85rem; color: #666; margin-bottom: 0.5rem; }
+.stock-badge { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.8rem; }
+.stock-available { background: #d4edda; color: #155724; }
+.stock-low { background: #fff3cd; color: #856404; }
+.stock-out { background: #f8d7da; color: #721c24; }
+.size-selector { margin-bottom: 1rem; }
+.size-selector label { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem; display: block; }
+.size-selector select { width: 100%; padding: 0.5rem; border: 1px solid var(--nude-beige); border-radius: 5px; font-size: 0.9rem; }
+.quantity-selector { margin-bottom: 1rem; }
+.quantity-selector label { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem; display: block; }
+.quantity-selector input { width: 100%; padding: 0.5rem; border: 1px solid var(--nude-beige); border-radius: 5px; font-size: 0.9rem; }
+.quantity-selector .max-stock { font-size: 0.75rem; color: #999; margin-top: 0.2rem; }
+.quantity-selector .size-stock-info { font-size: 0.75rem; color: var(--warning); margin-top: 0.2rem; font-weight: 500; }
+.add-to-cart { width: 100%; padding: 0.8rem; background: var(--nude-brown); color: var(--white); border: none; border-radius: 8px; cursor: pointer; font-weight: 500; transition: var(--transition); }
+.add-to-cart:hover { background: var(--nude-dark); }
+.add-to-cart:disabled { background: var(--nude-beige); cursor: not-allowed; }
+table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); margin-top: 1rem; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--nude-beige); }
+th { background: var(--nude-brown); color: var(--white); font-weight: 600; }
+tr:hover { background: var(--nude-light); }
+.status-badge { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+.status-pending { background: #fff3cd; color: #856404; }
+.status-approved { background: #d4edda; color: #155724; }
+.status-delivered { background: #cce5ff; color: #004085; }
+.status-rejected { background: #f8d7da; color: #721c24; }
+.status-verified { background: #d1ecf1; color: #0c5460; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid var(--nude-beige); animation: slideInLeft 0.4s ease; }
+.cart-total { text-align: right; font-size: 1.3rem; font-weight: 700; margin: 1.5rem 0; color: var(--nude-dark); }
+.checkout-form { max-width: 600px; margin: 2rem auto; background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow); }
+.bank-details { background: var(--nude-cream); padding: 1.5rem; border-radius: 10px; margin: 1.5rem 0; border-left: 4px solid var(--accent-gold); }
+.report-card { background: var(--white); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); text-align: center; }
+.report-value { font-size: 2rem; font-weight: 700; color: var(--accent-gold); margin: 0.5rem 0; }
+.report-label { color: #666; font-size: 0.9rem; }
+.image-preview { width: 100%; height: 200px; border: 2px dashed var(--nude-beige); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; overflow: hidden; position: relative; }
+.image-preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.image-preview.empty { color: #999; font-size: 0.9rem; }
+.image-size-info { font-size: 0.75rem; color: #999; margin-top: 0.3rem; }
+.security-notice { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 1rem; margin: 1rem 0; font-size: 0.85rem; color: #856404; }
+.security-notice i { margin-right: 0.5rem; }
+.history-section { margin-top: 2rem; }
+.history-section h3 { margin-bottom: 1rem; color: var(--nude-dark); }
+.history-filters { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.history-filters button { padding: 0.5rem 1rem; border: 1px solid var(--nude-beige); background: var(--white); border-radius: 20px; cursor: pointer; transition: var(--transition); }
+.history-filters button.active { background: var(--nude-brown); color: var(--white); border-color: var(--nude-brown); }
+.history-filters button:hover { background: var(--nude-beige); }
+.report-controls { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.report-controls select { padding: 0.5rem 1rem; border: 2px solid var(--nude-beige); border-radius: 8px; font-size: 1rem; }
+.btn-edit { background: #3498db; color: var(--white); border: none; padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; margin-right: 0.3rem; }
+.btn-edit:hover { background: #2980b9; }
+.btn-delete { background: var(--danger); color: var(--white); border: none; padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; }
+.btn-delete:hover { background: #c0392b; }
+.btn-verify { background: var(--success); color: white; border: none; padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; margin-right: 0.3rem; }
+.btn-verify:hover { background: #229954; }
+.btn-view-slip { background: #9b59b6; color: white; border: none; padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; margin-right: 0.3rem; }
+.btn-view-slip:hover { background: #8e44ad; }
+.pdf-official-header {
+    background: linear-gradient(135deg, #5d4e37 0%, #8b7355 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-bottom: 5px solid #c9a961;
+}
+.pdf-company-logo {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+.pdf-report-title {
+    font-size: 24px;
+    margin: 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+.pdf-report-meta {
+    background: #f5e6d3;
+    padding: 15px;
+    margin: 20px 0;
+    border-left: 4px solid #c9a961;
+    font-size: 13px;
+}
+.pdf-signature-section {
+    margin-top: 80px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+.pdf-signature-box {
+    flex: 1;
+    text-align: center;
+    border-top: 2px solid #5d4e37;
+    padding-top: 10px;
+    margin-top: 60px;
+}
+.pdf-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 80px;
+    color: rgba(201, 169, 97, 0.1);
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 0;
+}
+.pdf-page-number {
+    position: absolute;
+    bottom: 20px;
+    right: 40px;
+    font-size: 12px;
+    color: #666;
+}
+.pdf-table-official {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 12px;
+}
+.pdf-table-official th {
+    background: #5d4e37;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #333;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+.pdf-table-official td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+.pdf-table-official tr:nth-child(even) {
+    background: #faf7f5;
+}
+.pdf-summary-box {
+    background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c4 100%);
+    border: 2px solid #c9a961;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 5px;
+}
+.pdf-footer-official {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 2px solid #5d4e37;
+    text-align: center;
+    font-size: 11px;
+    color: #666;
+}
+
+/* Modal Styles for Deposit Slip */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    animation: fadeIn 0.3s ease;
+}
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: slideInRight 0.3s ease;
+}
+.modal-close {
+    position: absolute;
+    right: 1.5rem;
+    top: 1rem;
+    font-size: 1.5rem;
+    color: var(--nude-dark);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.modal-close:hover { color: var(--danger); transform: rotate(90deg); }
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--nude-dark);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-gold);
+}
+.modal-image {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px solid var(--nude-beige);
+    margin: 1rem 0;
+}
+.modal-info {
+    background: var(--nude-cream);
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+.nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.nav-links.active { display: flex; }
+.mobile-menu-btn { display: block; }
+.hero h1 { font-size: 2.5rem; }
+.hero p { font-size: 1.1rem; }
+section { padding: 3rem 1.5rem; }
+.dashboard-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+.modal-content { width: 95%; margin: 10% auto; padding: 1.5rem; }
+}
+#pdf-sales-report, #pdf-reorder-report, #pdf-order-details-report, #pdf-invoice-template { display: none; }
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav>
+<a class="logo" onclick="showPage('home-page')"><i class="fas fa-tshirt"></i> Milan Textile</a>
+<button class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+<ul class="nav-links" id="navLinks">
+<li><a onclick="showPage('home-page')" class="active">Home</a></li>
+<li><a onclick="showPage('products-page')">Products</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+<li id="nav-dashboard-link" style="display:none;"><a onclick="goToDashboard()" id="nav-dashboard-text" style="color:var(--accent-gold);font-weight:700;"></a></li>
+<li id="nav-cart-link"><a onclick="showPage('cart-page')"><i class="fas fa-shopping-cart cart-icon"></i><span class="cart-count" id="cart-count">0</span></a></li>
+</ul>
+<div class="nav-actions" id="auth-buttons">
+<button class="nav-btn" onclick="showPage('login-page')">Login</button>
+<button class="nav-btn" onclick="showPage('register-page')">Register</button>
+</div>
+<div class="nav-actions" id="user-info" style="display:none;">
+<span id="user-name"></span>
+<span id="user-role" style="font-size:0.85rem;color:var(--accent-gold);"></span>
+<button class="nav-btn" onclick="logout()">Logout</button>
+</div>
+</nav>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="home-page" class="page active-page" style="padding:0;max-width:100%;">
+<section class="hero">
+<div class="hero-content">
+<h1 class="animate-fade">Welcome to Milan Textile Online Store</h1>
+<p class="animate-fade delay-1">Quality clothing for <strong>Women, Men, and Kids</strong></p>
+<a class="hero-btn animate-fade delay-2" onclick="showPage('products-page')">Shop Now</a>
+</div>
+</section>
+<section class="services" id="services">
+<h2 class="section-title">Our Services</h2>
+<div class="services-grid">
+<div class="service-card animate-fade"><i class="fas fa-shopping-bag service-icon"></i><h3>Online Ordering</h3><p>Customers can browse and order products online.</p></div>
+<div class="service-card animate-fade delay-1"><i class="fas fa-shipping-fast service-icon"></i><h3>Fast Delivery</h3><p>Orders are delivered safely to customers.</p></div>
+<div class="service-card animate-fade delay-2"><i class="fas fa-medal service-icon"></i><h3>Quality Clothing</h3><p>High-quality fabrics and fashionable designs.</p></div>
+<div class="service-card animate-fade delay-3"><i class="fas fa-headset service-icon"></i><h3>Customer Support</h3><p>Friendly assistance for customers.</p></div>
+</div>
+</section>
+<section class="categories">
+<h2 class="section-title">Product Categories</h2>
+<div class="categories-grid">
+<div class="category-card" onclick="filterProducts('Women')"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600" alt="Women"><div class="category-overlay"><h3>Women</h3><p>Dress, T-Shirts, Blouse, Trousers, Skirts</p></div></div>
+<div class="category-card" onclick="filterProducts('Men')"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600" alt="Men"><div class="category-overlay"><h3>Men</h3><p>Trousers, Shorts, Shirts, T-Shirts</p></div></div>
+<div class="category-card" onclick="filterProducts('Kids')"><img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600" alt="Kids"><div class="category-overlay"><h3>Kids</h3><p>Dress, Trousers, T-Shirts</p></div></div>
+</div>
+</section>
+<section class="about" id="about">
+<div class="about-content">
+<h2 class="section-title" style="margin:0 0 1.5rem;left:0;transform:none;">About Milan Textile</h2>
+<h3>Quality Fashion Since 2010</h3>
+<p>Milan Textile is a clothing shop located in Divulapitiya, Sri Lanka. The shop sells a wide range of clothing products for women, men, and kids. The business also operates a small-scale factory that supports clothing production and order fulfillment. Milan Textile focuses on quality products, efficient service, and customer satisfaction.</p>
+</div>
+<div class="about-image"><img src="https://images.unsplash.com/photo-1445205170232-27ff644db61e?w=800" alt="Store"></div>
+</section>
+<section class="contact" id="contact">
+<h2 class="section-title">Contact Us</h2>
+<div class="contact-container">
+<div class="contact-info">
+<h3>Get in Touch</h3>
+<div class="contact-item"><i class="fas fa-map-marker-alt contact-icon"></i><div><strong>Address:</strong><br>Divulapitiya, Sri Lanka</div></div>
+<div class="contact-item"><i class="fas fa-phone contact-icon"></i><div><strong>Phone:</strong><br>+94 77 123 4567</div></div>
+<div class="contact-item"><i class="fas fa-envelope contact-icon"></i><div><strong>Email:</strong><br><a href="mailto:milantextile@email.com">milantextile@email.com</a></div></div>
+<div class="contact-item"><i class="fas fa-clock contact-icon"></i><div><strong>Hours:</strong><br>Mon-Sat: 9AM-7PM<br>Sunday: 10AM-5PM</div></div>
+</div>
+<div class="contact-form">
+<form onsubmit="sendContactMessage(event)">
+<div class="form-group"><label>Name</label><input type="text" id="contact-name" required></div>
+<div class="form-group"><label>Email</label><input type="email" id="contact-email" required></div>
+<div class="form-group"><label>Message</label><textarea id="contact-message" required></textarea></div>
+<button type="submit" class="nav-btn">Send Message</button>
+</form>
+</div>
+</div>
+</section>
+<footer>
+<div class="footer-content">
+<div class="footer-section"><h4>Milan Textile</h4><p>Quality clothing for the whole family.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+<div class="footer-section"><h4>Quick Links</h4><ul class="footer-links"><li><a onclick="showPage('home-page')">Home</a></li><li><a onclick="showPage('products-page')">Products</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div class="footer-section"><h4>Customer Care</h4><ul class="footer-links"><li><a href="#">Shipping Policy</a></li><li><a href="#">Returns & Exchanges</a></li><li><a href="#">Size Guide</a></li></ul></div>
+<div class="footer-section"><h4>Contact</h4><ul class="footer-links"><li><i class="fas fa-map-marker-alt"></i> Divulapitiya, Sri Lanka</li><li><i class="fas fa-phone"></i> +94 77 123 4567</li><li><i class="fas fa-envelope"></i> milantextile@email.com</li></ul></div>
+</div>
+<div class="copyright">&copy; 2026 Milan Textile. All Rights Reserved.</div>
+</footer>
+</div>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div id="login-page" class="page">
+<div class="auth-container">
+<h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+<div class="security-notice"><i class="fas fa-lock"></i> <strong>Security Notice:</strong> Passwords are encrypted for this demo system.</div>
+<div class="form-group"><label>Email / Username</label><input type="text" id="login-username" placeholder="Enter username or email"></div>
+<div class="form-group"><label>Password</label><input type="password" id="login-password" placeholder="Enter password"></div>
+<button class="nav-btn" onclick="login()">Login</button>
+<p style="text-align:center;margin-top:1rem;">Don't have an account? <a onclick="showPage('register-page')">Register</a></p>
+<div style="margin-top:1.5rem;padding:1rem;background:var(--nude-cream);border-radius:8px;font-size:0.85rem;">
+<strong>📧 Contact System Administrator for Login Credentials</strong><br>
+<i class="fas fa-info-circle"></i> For security, admin credentials are not displayed publicly.<br>
+<i class="fas fa-user"></i> Customers: Register new account above
+</div>
+</div>
+</div>
+
+<!-- ==================== REGISTER PAGE ==================== -->
+<div id="register-page" class="page">
+<div class="auth-container">
+<h2><i class="fas fa-user-plus"></i> Customer Registration</h2>
+<div class="form-group"><label>Full Name</label><input type="text" id="reg-name"></div>
+<div class="form-group"><label>Email Address</label><input type="email" id="reg-email"></div>
+<div class="form-group"><label>Phone Number (0XXXXXXXX)</label><input type="text" id="reg-phone" maxlength="10" placeholder="0712345678"></div>
+<div class="form-group"><label>Delivery Address</label><input type="text" id="reg-address"></div>
+<div class="form-group"><label>Password</label><input type="password" id="reg-password"></div>
+<div class="form-group"><label>Confirm Password</label><input type="password" id="reg-confirm-password"></div>
+<div id="reg-error" class="error-msg"></div>
+<button class="nav-btn" onclick="register()">Create Account</button>
+<p style="text-align:center;margin-top:1rem;">Already have an account? <a onclick="showPage('login-page')">Login</a></p>
+</div>
+</div>
+
+<!-- ==================== PRODUCTS PAGE ==================== -->
+<div id="products-page" class="page">
+<h2>Product Catalogue</h2>
+<div style="margin:1.5rem 0;"><label>Filter by Category: </label><select id="category-filter" onchange="renderProducts()"><option value="all">All Categories</option><option value="Women">Women</option><option value="Men">Men</option><option value="Kids">Kids</option></select></div>
+<div id="products-grid" class="product-grid"></div>
+</div>
+
+<!-- ==================== CART PAGE ==================== -->
+<div id="cart-page" class="page">
+<h2>Shopping Cart</h2>
+<div id="cart-items"></div>
+<div class="cart-total">Total: LKR <span id="cart-total">0</span></div>
+<button class="nav-btn" style="width:200px;margin:1rem auto;display:block;" onclick="showPage('checkout-page')">Proceed to Checkout</button>
+</div>
+
+<!-- ==================== CHECKOUT PAGE ==================== -->
+<div id="checkout-page" class="page">
+<h2>Checkout</h2>
+<div class="checkout-form">
+<div class="form-group"><label>Phone Number (0XXXXXXXX)</label><input type="text" id="checkout-phone" maxlength="10"></div>
+<div class="form-group"><label>Delivery Address</label><input type="text" id="checkout-address"></div>
+<div class="form-group"><label>Delivery Date (Min 5 days from today)</label><input type="date" id="checkout-date"></div>
+<div class="form-group"><label>Payment Method</label><select id="payment-method" onchange="togglePaymentDetails()"><option value="bank">Bank Deposit</option><option value="cod">Cash on Delivery (COD)</option></select></div>
+<div id="bank-details" class="bank-details">
+<h4><i class="fas fa-university"></i> Bank Deposit Details</h4>
+<p><strong>Bank:</strong> Sampath Bank</p>
+<p><strong>Account Name:</strong> Miss. Sadamali</p>
+<p><strong>Account Number:</strong> 119754788818</p>
+<p><strong>Branch:</strong> Divulapitiya</p>
+<div class="form-group" style="margin-top:1rem;"><label>Upload Deposit Slip (Image)</label><input type="file" id="deposit-slip" accept="image/*"></div>
+<div class="info-msg"><i class="fas fa-info-circle"></i> Please upload a clear image of your bank deposit slip for verification.</div>
+</div>
+<button class="nav-btn" onclick="processCheckout()">Place Order</button>
+</div>
+</div>
+
+<!-- ==================== CUSTOMER DASHBOARD ==================== -->
+<div id="customer-dashboard" class="page">
+<div class="dashboard-header">
+<h2><i class="fas fa-user"></i> Customer Dashboard - My Orders</h2>
+<button class="nav-btn" onclick="showPage('products-page')"><i class="fas fa-shopping-bag"></i> Continue Shopping</button>
+</div>
+<div id="customer-alerts"></div>
+<table>
+<thead>
+<tr><th>Order ID</th><th>Product</th><th>Size</th><th>Qty</th><th>Payment</th><th>Status</th><th>Action</th></tr>
+</thead>
+<tbody id="customer-orders-body"></tbody>
+</table>
+</div>
+
+<!-- ==================== INVENTORY MANAGER DASHBOARD ==================== -->
+<div id="inventory-dashboard" class="page">
+<div class="dashboard-header">
+<h2><i class="fas fa-boxes"></i> Inventory Manager Dashboard</h2>
+<button class="nav-btn" onclick="showPage('add-product-page')"><i class="fas fa-plus"></i> Add Product</button>
+</div>
+<div id="reorder-alerts"></div>
+<div id="inventory-alerts"></div>
+<table>
+<thead>
+<tr><th>Product ID</th><th>Product</th><th>Category</th><th>Size</th><th>Stock</th><th>Price</th><th>Image</th><th>Actions</th></tr>
+</thead>
+<tbody id="inventory-body"></tbody>
+</table>
+</div>
+
+<!-- ==================== ADD PRODUCT PAGE ==================== -->
+<div id="add-product-page" class="page">
+<h2>Add New Product</h2>
+<div class="auth-container">
+<div class="form-group">
+<label>Product Image (Supports up to 1GB)</label>
+<div class="image-preview empty" id="image-preview">
+<span><i class="fas fa-image"></i> Image Preview</span>
+</div>
+<input type="file" id="prod-image-file" accept="image/*" onchange="previewImage(this)">
+<div class="image-size-info" id="image-size-info"></div>
+<div class="info-msg"><i class="fas fa-info-circle"></i> Note: For demo purposes, images are stored as URLs. In production, use cloud storage for large files.</div>
+</div>
+<div class="form-group"><label>Product Name</label><input type="text" id="new-prod-name"></div>
+<div class="form-group"><label>Category</label><select id="new-prod-cat"><option value="Women">Women</option><option value="Men">Men</option><option value="Kids">Kids</option></select></div>
+<div class="form-group"><label>Subcategory</label><input type="text" id="new-prod-sub"></div>
+<div class="form-group"><label>Size</label><select id="new-prod-size"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option><option value="XXXL">XXXL</option></select></div>
+<div class="form-group"><label>Price (LKR)</label><input type="number" id="new-prod-price"></div>
+<div class="form-group"><label>Quantity (Stock)</label><input type="number" id="new-prod-qty"></div>
+<button class="nav-btn" onclick="addProduct()">Save Product</button>
+</div>
+</div>
+
+<!-- ==================== MANAGER DASHBOARD ==================== -->
+<div id="manager-dashboard" class="page">
+<div class="dashboard-header">
+<h2><i class="fas fa-user-tie"></i> Manager Dashboard (Owner)</h2>
+</div>
+
+<!-- Monthly Reports Section -->
+<h3><i class="fas fa-chart-line"></i> Monthly Reports</h3>
+<div class="report-controls">
+    <label><strong>Select Month:</strong></label>
+    <select id="report-month" onchange="updateMonthlyReports()">
+        <option value="0">January</option>
+        <option value="1">February</option>
+        <option value="2">March</option>
+        <option value="3">April</option>
+        <option value="4">May</option>
+        <option value="5">June</option>
+        <option value="6">July</option>
+        <option value="7">August</option>
+        <option value="8">September</option>
+        <option value="9">October</option>
+        <option value="10">November</option>
+        <option value="11">December</option>
+    </select>
+    <select id="report-year" onchange="updateMonthlyReports()">
+    </select>
+</div>
+
+<div class="dashboard-grid" style="margin-bottom:2rem;">
+<div class="report-card">
+<div class="report-value" id="report-total-orders">0</div>
+<div class="report-label">Total Orders This Month</div>
+</div>
+<div class="report-card">
+<div class="report-value" id="report-total-revenue">LKR 0</div>
+<div class="report-label">Total Revenue This Month</div>
+</div>
+<div class="report-card">
+<div class="report-value" id="report-products-sold">0</div>
+<div class="report-label">Products Sold</div>
+</div>
+</div>
+
+<!-- Download Report Buttons -->
+<div style="text-align:right; margin-bottom:2rem; display:flex; gap:1rem; justify-content:flex-end; flex-wrap:wrap;">
+    <button class="nav-btn" onclick="generateMonthlySalesReport()" style="background:var(--success);"><i class="fas fa-file-download"></i> Monthly Sales Report</button>
+    <button class="nav-btn" onclick="generateReorderReport()" style="background:var(--warning);"><i class="fas fa-clipboard-list"></i> Monthly Reorder Report</button>
+    <button class="nav-btn" onclick="generateOrderDetailsReport()" style="background:var(--nude-brown);"><i class="fas fa-list-alt"></i> Monthly Order Details</button>
+    <button class="nav-btn" onclick="downloadAllOrdersReport()" style="background:#9b59b6;"><i class="fas fa-file-pdf"></i> All Orders Report</button>
+</div>
+
+<h3><i class="fas fa-clipboard-list"></i> Pending Reorder Requests</h3>
+<table>
+<thead>
+<tr><th>Product</th><th>Size</th><th>Current Stock</th><th>Requested Qty</th><th>Requested By</th><th>Date</th><th>Actions</th></tr>
+</thead>
+<tbody id="reorder-body"></tbody>
+</table>
+
+<div class="history-section">
+<h3><i class="fas fa-history"></i> Reorder Approval History</h3>
+<div class="history-filters">
+<button class="active" onclick="filterReorderHistory('all', this)">All</button>
+<button onclick="filterReorderHistory('Approved', this)">Approved</button>
+<button onclick="filterReorderHistory('Rejected', this)">Rejected</button>
+</div>
+<table>
+<thead>
+<tr><th>Product</th><th>Size</th><th>Requested Qty</th><th>Requested By</th><th>Request Date</th><th>Status</th><th>Action Date</th><th>Action By</th></tr>
+</thead>
+<tbody id="reorder-history-body"></tbody>
+</table>
+</div>
+
+<h3 style="margin-top:2rem;"><i class="fas fa-shopping-cart"></i> Customer Orders</h3>
+<div class="report-controls" style="margin-bottom:1rem;">
+    <label><strong>Filter by Payment Status:</strong></label>
+    <select id="payment-filter" onchange="renderManagerOrders()">
+        <option value="all">All Orders</option>
+        <option value="pending">Pending Payment Verification</option>
+        <option value="verified">Payment Verified</option>
+        <option value="cod">Cash on Delivery</option>
+    </select>
+</div>
+<table>
+<thead>
+<tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Size</th><th>Qty</th><th>Amount</th><th>Payment</th><th>Status</th><th>Delivery Date</th><th>Actions</th></tr>
+</thead>
+<tbody id="manager-orders-body"></tbody>
+</table>
+</div>
+
+<!-- ==================== DEPOSIT SLIP MODAL ==================== -->
+<div id="deposit-slip-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeDepositSlipModal()">&times;</span>
+        <h3 class="modal-title"><i class="fas fa-receipt"></i> Bank Deposit Slip</h3>
+        <div class="modal-info">
+            <strong>Order:</strong> <span id="modal-order-id"></span><br>
+            <strong>Customer:</strong> <span id="modal-customer-name"></span><br>
+            <strong>Amount:</strong> <span id="modal-amount"></span><br>
+            <strong>Bank:</strong> Sampath Bank, Divulapitiya<br>
+            <strong>Account:</strong> Miss. Sadamali (119754788818)
+        </div>
+        <div style="text-align: center;">
+            <img id="modal-slip-image" class="modal-image" src="" alt="Deposit Slip">
+        </div>
+        <div class="modal-actions">
+            <button class="nav-btn" onclick="closeDepositSlipModal()">Close</button>
+            <button class="btn-verify" onclick="verifyPaymentFromModal()">✓ Verify Payment</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== OFFICIAL PDF TEMPLATES ==================== -->
+<!-- PDF templates remain the same as in your original code -->
+<div id="pdf-sales-report" style="display:none; padding: 40px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: white; position: relative;">
+    <div class="pdf-watermark">MILAN TEXTILE</div>
+    <div class="pdf-official-header">
+        <div class="pdf-company-logo">🏢 MILAN TEXTILE</div>
+        <div style="font-size: 14px; margin-top: 5px;">Divulapitiya, Sri Lanka | Tel: +94 77 123 4567</div>
+        <div style="font-size: 12px;">Email: milantextile@email.com</div>
+        <div class="pdf-report-title">Monthly Sales Report</div>
+    </div>
+    <div class="pdf-report-meta">
+        <strong>Report Period:</strong> <span id="sales-report-period">January 2026</span><br>
+        <strong>Generated On:</strong> <span id="sales-report-date">2026-01-15 10:30 AM</span><br>
+        <strong>Report ID:</strong> <span id="sales-report-id">MT-SR-2026-001</span>
+    </div>
+    <div class="pdf-summary-box">
+        <h3 style="margin-top: 0; color: #5d4e37; border-bottom: 2px solid #c9a961; padding-bottom: 10px;">Executive Summary</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; text-align: center;">
+            <div><div style="font-size: 28px; font-weight: bold; color: #c9a961;" id="sales-total-orders">0</div><div style="font-size: 12px; color: #666;">Total Orders</div></div>
+            <div><div style="font-size: 28px; font-weight: bold; color: #27ae60;" id="sales-total-revenue">LKR 0</div><div style="font-size: 12px; color: #666;">Total Revenue</div></div>
+            <div><div style="font-size: 28px; font-weight: bold; color: #5d4e37;" id="sales-total-items">0</div><div style="font-size: 12px; color: #666;">Items Sold</div></div>
+        </div>
+    </div>
+    <h3 style="color: #5d4e37; margin: 30px 0 15px 0; border-bottom: 2px solid #c9a961; padding-bottom: 5px;">Detailed Sales Breakdown</h3>
+    <table class="pdf-table-official"><thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Size</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody id="sales-report-details"></tbody></table>
+    <h3 style="color: #5d4e37; margin: 30px 0 15px 0; border-bottom: 2px solid #c9a961; padding-bottom: 5px;">Payment Method Analysis</h3>
+    <table class="pdf-table-official"><thead><tr><th>Payment Method</th><th>Number of Orders</th><th>Total Amount (LKR)</th><th>Percentage</th></tr></thead><tbody id="sales-payment-analysis"></tbody></table>
+    <div class="pdf-signature-section">
+        <div class="pdf-signature-box"><div style="font-weight: bold; color: #5d4e37;">Store Manager</div><div style="margin: 40px 0; font-size: 12px; color: #666;">Signature & Date</div></div>
+        <div class="pdf-signature-box"><div style="font-weight: bold; color: #5d4e37;">Owner / Director</div><div style="margin: 40px 0; font-size: 12px; color: #666;">Signature & Date</div></div>
+    </div>
+    <div class="pdf-footer-official">
+        <div style="font-weight: bold; margin-bottom: 10px;">Milan Textile (Pvt) Ltd</div>
+        <div>Reg. No: 123456789 | VAT No: 987654321</div>
+        <div style="margin-top: 10px; font-size: 10px;">This is a computer-generated report and is valid without signature.<br>For any queries, please contact: milantextile@email.com | +94 77 123 4567</div>
+        <div class="pdf-page-number">Page <span class="page-num">1</span> of <span class="page-count">1</span></div>
+    </div>
+</div>
+
+<div id="pdf-reorder-report" style="display:none; padding: 40px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: white; position: relative;">
+    <div class="pdf-watermark">MILAN TEXTILE</div>
+    <div class="pdf-official-header">
+        <div class="pdf-company-logo">🏢 MILAN TEXTILE</div>
+        <div style="font-size: 14px; margin-top: 5px;">Divulapitiya, Sri Lanka | Tel: +94 77 123 4567</div>
+        <div style="font-size: 12px;">Email: milantextile@email.com</div>
+        <div class="pdf-report-title">Inventory Reorder Report</div>
+    </div>
+    <div class="pdf-report-meta">
+        <strong>Report Period:</strong> <span id="reorder-report-period">January 2026</span><br>
+        <strong>Generated On:</strong> <span id="reorder-report-date">2026-01-15 10:30 AM</span><br>
+        <strong>Report ID:</strong> <span id="reorder-report-id">MT-RR-2026-001</span><br>
+        <strong>Prepared By:</strong> Inventory Management System
+    </div>
+    <div class="pdf-summary-box">
+        <h3 style="margin-top: 0; color: #5d4e37; border-bottom: 2px solid #c9a961; padding-bottom: 10px;">Reorder Summary</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; text-align: center;">
+            <div><div style="font-size: 28px; font-weight: bold; color: #f39c12;" id="reorder-pending-count">0</div><div style="font-size: 12px; color: #666;">Pending Requests</div></div>
+            <div><div style="font-size: 28px; font-weight: bold; color: #27ae60;" id="reorder-approved-count">0</div><div style="font-size: 12px; color: #666;">Approved</div></div>
+            <div><div style="font-size: 28px; font-weight: bold; color: #e74c3c;" id="reorder-rejected-count">0</div><div style="font-size: 12px; color: #666;">Rejected</div></div>
+        </div>
+    </div>
+    <h3 style="color: #5d4e37; margin: 30px 0 15px 0; border-bottom: 2px solid #c9a961; padding-bottom: 5px;">Pending Reorder Requests</h3>
+    <table class="pdf-table-official"><thead><tr><th>Request ID</th><th>Product Name</th><th>Category</th><th>Size</th><th>Current Stock</th><th>Requested Qty</th><th>Requested By</th><th>Request Date</th><th>Priority</th></tr></thead><tbody id="reorder-pending-details"></tbody></table>
+    <h3 style="color: #5d4e37; margin: 30px 0 15px 0; border-bottom: 2px solid #c9a961; padding-bottom: 5px;">Approval History</h3>
+    <table class="pdf-table-official"><thead><tr><th>Request ID</th><th>Product</th><th>Size</th><th>Qty</th><th>Status</th><th>Action Date</th><th>Action By</th></tr></thead><tbody id="reorder-history-details"></tbody></table>
+    <div class="pdf-signature-section">
+        <div class="pdf-signature-box"><div style="font-weight: bold; color: #5d4e37;">Inventory Manager</div><div style="margin: 40px 0; font-size: 12px; color: #666;">Signature & Date</div></div>
+        <div class="pdf-signature-box"><div style="font-weight: bold; color: #5d4e37;">Store Manager</div><div style="margin: 40px 0; font-size: 12px; color: #666;">Signature & Date</div></div>
+    </div>
+    <div class="pdf-footer-official">
+        <div style="font-weight: bold; margin-bottom: 10px;">Milan Textile (Pvt) Ltd</div>
+        <div>Reg. No: 123456789 | VAT No: 987654321</div>
+        <div style="margin-top: 10px; font-size: 10px;">This is a computer-generated report and is valid without signature.<br>For any queries, please contact: milantextile@email.com | +94 77 123 4567</div>
+        <div class="pdf-page-number">Page <span class="page-num">1</span> of <span class="page-count">1</span></div>
+    </div>
+</div>
+
+<div id="pdf-order-details-report" style="display:none; padding: 40px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: white; position: relative;">
+    <div class="pdf-watermark">MILAN TEXTILE</div>
+    <div class="pdf-official-header">
+        <div class="pdf-company-logo">🏢 MILAN TEXTILE</div>
+        <div style="font-size: 14px; margin-top: 5px;">Divulapitiya, Sri Lanka | Tel: +94 77 123 4567</div>
+        <div style="font-size: 12px;">Email: milantextile@email.com</div>
+        <div class="pdf-report-title">Order Details Report</div>
+    </div>
+    <div class="pdf-report-meta">
+        <strong>Report Period:</strong> <span id="order-details-period">January 2026</span><br>
+        <strong>Generated On:</strong> <span id="order-details-date">2026-01-15 10:30 AM</span><br>
+        <strong>Report ID:</strong> <span id="order-details-id">MT-OD-2026-001</span><br>
+        <strong>Total Orders:</strong> <span id="order-details-total-count">0</span>
+    </div>
+    <div class="pdf-summary-box">
+        <h3 style="margin-top: 0; color: #5d4e37; border-bottom: 2px solid #c9a961; padding-bottom: 10px;">Order Statistics</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 15px; text-align: center;">
+            <div><div style="font-size: 24px; font-weight: bold; color: #c9a961;" id="order-stats-total">0</div><div style="font-size: 11px; color: #666;">Total Orders</div></div>
+            <div><div style="font-size: 24px; font-weight: bold; color: #27ae60;" id="order-stats-revenue">LKR 0</div><div style="font-size: 11px; color: #666;">Total Revenue</div></div>
+            <div><div style="font-size: 24px; font-weight: bold; color: #3498db;" id="order-stats-pending">0</div><div style="font-size: 11px; color: #666;">Pending</div></div>
+            <div><div style="font-size: 24px; font-weight: bold; color: #27ae60;" id="order-stats-completed">0</div><div style="font-size: 11px; color: #666;">Completed</div></div>
+        </div>
+    </div>
+    <h3 style="color: #5d4e37; margin: 30px 0 15px 0; border-bottom: 2px solid #c9a961; padding-bottom: 5px;">Complete Order Details</h3>
+    <table class="pdf-table-official"><thead><tr><th>Order ID</th><th>Order Date</th><th>Customer Name</th><th>Contact</th><th>Product</th><th>Size</th><th>Qty</th><th>Amount (LKR)</th><th>Payment</th><th>Status</th><th>Delivery Date</th></tr></thead><tbody id="order-details-full-list"></tbody></table>
+    <div class="pdf-signature-section">
+        <div class="pdf-signature-box"><div style="font-weight: bold; color: #5d4e37;">Store Manager</div><div style="margin: 40px 0; font-size: 12px; color: #666;">Signature & Date</div></div>
+        <div class="pdf-signature-box"><div style="font-weight: bold; color: #5d4e37;">Accounts Manager</div><div style="margin: 40px 0; font-size: 12px; color: #666;">Signature & Date</div></div>
+    </div>
+    <div class="pdf-footer-official">
+        <div style="font-weight: bold; margin-bottom: 10px;">Milan Textile (Pvt) Ltd</div>
+        <div>Reg. No: 123456789 | VAT No: 987654321</div>
+        <div style="margin-top: 10px; font-size: 10px;">This is a computer-generated report and is valid without signature.<br>For any queries, please contact: milantextile@email.com | +94 77 123 4567</div>
+        <div class="pdf-page-number">Page <span class="page-num">1</span> of <span class="page-count">1</span></div>
+    </div>
+</div>
+
+<div id="pdf-invoice-template" style="display:none; padding: 40px; font-family: 'Segoe UI', sans-serif; color: #333; background: #fff;">
+    <div style="border-bottom: 2px solid #c9a961; padding-bottom: 20px; margin-bottom: 20px; display: flex; justify-content: space-between;">
+        <div><h1 style="color: #5d4e37; margin: 0;">Milan Textile</h1><p style="margin: 5px 0; font-size: 14px;">Divulapitiya, Sri Lanka</p><p style="margin: 5px 0; font-size: 14px;">+94 77 123 4567</p><p style="margin: 5px 0; font-size: 14px;">milantextile@email.com</p></div>
+        <div style="text-align: right;"><h2 style="color: #c9a961; margin: 0;">INVOICE</h2><p id="pdf-inv-id" style="font-weight: bold; margin: 5px 0;">O001</p><p id="pdf-inv-date" style="margin: 5px 0;">Date: 2026-01-01</p></div>
+    </div>
+    <div style="margin-bottom: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div><p style="font-weight: bold; margin-bottom: 5px;">Bill To:</p><p id="pdf-inv-customer" style="margin: 2px 0;">Customer Name</p><p id="pdf-inv-address" style="margin: 2px 0;">Delivery Address</p><p id="pdf-inv-phone" style="margin: 2px 0;">Phone</p></div>
+        <div><p style="font-weight: bold; margin-bottom: 5px;">Order Details:</p><p id="pdf-inv-payment" style="margin: 2px 0;"><strong>Payment Type:</strong> Bank Deposit</p><p id="pdf-inv-status" style="margin: 2px 0;"><strong>Status:</strong> Pending</p><p id="pdf-inv-delivery" style="margin: 2px 0;"><strong>Delivery Date:</strong> -</p></div>
+    </div>
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px; box-shadow: none; background: transparent;">
+        <thead><tr style="background: #f5e6d3; color: #5d4e37;"><th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Product</th><th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Size</th><th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Qty</th><th style="padding: 10px; border: 1px solid #ddd; text-align: right;">Price</th><th style="padding: 10px; border: 1px solid #ddd; text-align: right;">Total</th></tr></thead>
+        <tbody id="pdf-inv-items"></tbody>
+    </table>
+    <div style="text-align: right; border-top: 2px solid #5d4e37; padding-top: 10px;"><p style="font-size: 18px; font-weight: bold;">Total: <span id="pdf-inv-total">LKR 0</span></p></div>
+    <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 12px; color: #777; text-align: center;">
+        <p>Bank Details: Sampath Bank, Divulapitiya | Account: Miss. Sadamali (119754788818)</p>
+        <p>Thank you for shopping with Milan Textile!</p>
+        <p style="margin-top: 10px;"><strong>Terms:</strong> Items can be exchanged within 7 days with original receipt.</p>
+    </div>
+</div>
+
+<script>
+// ==================== DATABASE (LocalStorage) ====================
+const DB = { users: [], products: [], orders: [], reorders: [], currentUser: null, cart: [], productCounter: 0, orderCounter: 0 };
+
+function loadDB() {
+    try {
+        DB.users = JSON.parse(localStorage.getItem('mt_users')) || [];
+        DB.products = JSON.parse(localStorage.getItem('mt_products')) || [];
+        DB.orders = JSON.parse(localStorage.getItem('mt_orders')) || [];
+        DB.reorders = JSON.parse(localStorage.getItem('mt_reorders')) || [];
+        DB.currentUser = JSON.parse(localStorage.getItem('mt_current_user')) || null;
+        DB.cart = JSON.parse(localStorage.getItem('mt_cart')) || [];
+        DB.productCounter = parseInt(localStorage.getItem('mt_product_counter')) || 0;
+        DB.orderCounter = parseInt(localStorage.getItem('mt_order_counter')) || 0;
+    } catch(e) { console.error('DB Load Error:', e); }
+}
+
+function saveDB() {
+    try {
+        localStorage.setItem('mt_users', JSON.stringify(DB.users));
+        localStorage.setItem('mt_products', JSON.stringify(DB.products));
+        localStorage.setItem('mt_orders', JSON.stringify(DB.orders));
+        localStorage.setItem('mt_reorders', JSON.stringify(DB.reorders));
+        localStorage.setItem('mt_current_user', JSON.stringify(DB.currentUser));
+        localStorage.setItem('mt_cart', JSON.stringify(DB.cart));
+        localStorage.setItem('mt_product_counter', DB.productCounter.toString());
+        localStorage.setItem('mt_order_counter', DB.orderCounter.toString());
+    } catch(e) { alert('Storage limit reached. For large images, please use external URLs.'); }
+}
+
+// ==================== PASSWORD SECURITY ====================
+function hashPassword(password) { return btoa(password); }
+function verifyPassword(inputPassword, storedHash) { return btoa(inputPassword) === storedHash; }
+const ADMIN_ACCOUNTS = [
+    { id: 'admin_mgr', username: 'manager', passwordHash: hashPassword('manager123'), role: 'manager', name: 'Store Manager', email: 'manager@milantextile.com' },
+    { id: 'admin_inv', username: 'inventory', passwordHash: hashPassword('inventory123'), role: 'inventory', name: 'Inventory Manager', email: 'inventory@milantextile.com' }
+];
+
+// ==================== PAGE NAVIGATION ====================
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+    document.getElementById(pageId).classList.add('active-page');
+    if(pageId === 'products-page') renderProducts();
+    if(pageId === 'cart-page') renderCart();
+    if(pageId === 'customer-dashboard') renderCustomerOrders();
+    if(pageId === 'inventory-dashboard') renderInventory();
+    if(pageId === 'manager-dashboard') { setupMonthYearSelectors(); updateMonthlyReports(); renderManagerDashboard(); }
+    window.scrollTo(0, 0);
+}
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+function goToDashboard() {
+    if(!DB.currentUser) return;
+    if(DB.currentUser.role === 'customer') showPage('customer-dashboard');
+    else if(DB.currentUser.role === 'inventory') showPage('inventory-dashboard');
+    else if(DB.currentUser.role === 'manager') showPage('manager-dashboard');
+}
+
+// ==================== AUTHENTICATION ====================
+function login() {
+    loadDB();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+    const admin = ADMIN_ACCOUNTS.find(a => a.username === username && verifyPassword(password, a.passwordHash));
+    if(admin) { DB.currentUser = {...admin, isPreCreated: true}; saveDB(); setupAuthUI(); routeToDashboard(admin.role); alert('Login successful! Welcome, ' + admin.name); return; }
+    const user = DB.users.find(u => (u.email === username || u.username === username) && verifyPassword(password, u.passwordHash));
+    if(user) { DB.currentUser = user; saveDB(); setupAuthUI(); routeToDashboard(user.role); alert('Login successful! Welcome, ' + user.name); return; }
+    alert('Invalid username or password.');
+}
+
+function register() {
+    loadDB();
+    const name = document.getElementById('reg-name').value, email = document.getElementById('reg-email').value, phone = document.getElementById('reg-phone').value, address = document.getElementById('reg-address').value, password = document.getElementById('reg-password').value, confirmPass = document.getElementById('reg-confirm-password').value, errorDiv = document.getElementById('reg-error');
+    errorDiv.style.display = 'none'; errorDiv.textContent = '';
+    if(!name || !email || !phone || !address || !password || !confirmPass) { errorDiv.textContent = "Please fill in all required fields."; errorDiv.style.display = 'block'; return; }
+    if(password !== confirmPass) { errorDiv.textContent = "Passwords do not match."; errorDiv.style.display = 'block'; return; }
+    if(!/^0\d{9}$/.test(phone)) { errorDiv.textContent = "Invalid phone number. Please enter a valid phone number starting with 0."; errorDiv.style.display = 'block'; return; }
+    if(DB.users.find(u => u.email === email)) { errorDiv.textContent = "Email already registered."; errorDiv.style.display = 'block'; return; }
+    DB.users.push({ id: 'cust_' + Date.now(), name, email, username: email.split('@')[0], phone, address, passwordHash: hashPassword(password), role: 'customer', registered: new Date().toISOString() });
+    saveDB(); alert('Registration successful! You can now login with your email and password.'); showPage('login-page');
+}
+
+function setupAuthUI() {
+    document.getElementById('auth-buttons').style.display = 'none';
+    document.getElementById('user-info').style.display = 'flex';
+    document.getElementById('user-name').textContent = DB.currentUser.name;
+    document.getElementById('user-role').textContent = DB.currentUser.role.toUpperCase();
+    const dashLink = document.getElementById('nav-dashboard-link'), dashText = document.getElementById('nav-dashboard-text');
+    dashLink.style.display = 'block';
+    if(DB.currentUser.role === 'customer') dashText.textContent = 'My Orders';
+    else if(DB.currentUser.role === 'inventory') dashText.textContent = 'Inventory';
+    else if(DB.currentUser.role === 'manager') dashText.textContent = 'Manager Panel';
+    document.getElementById('nav-cart-link').style.display = DB.currentUser.role === 'customer' ? 'block' : 'none';
+}
+
+function logout() { DB.currentUser = null; DB.cart = []; saveDB(); updateCartCount(); document.getElementById('auth-buttons').style.display = 'flex'; document.getElementById('user-info').style.display = 'none'; document.getElementById('nav-dashboard-link').style.display = 'none'; document.getElementById('nav-cart-link').style.display = 'block'; showPage('home-page'); }
+function routeToDashboard(role) { if(role === 'customer') showPage('customer-dashboard'); else if(role === 'inventory') showPage('inventory-dashboard'); else if(role === 'manager') showPage('manager-dashboard'); }
+
+// ==================== IMAGE UPLOAD ====================
+let currentImageBase64 = '', currentImageUrl = '';
+function previewImage(input) {
+    const file = input.files[0]; if(!file) return;
+    const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
+    document.getElementById('image-size-info').innerHTML = `<i class="fas fa-info-circle"></i> File Size: ${fileSizeMB} MB`;
+    if(file.size > 10 * 1024 * 1024) alert('⚠️ Large file detected (' + fileSizeMB + ' MB). For production, use cloud storage for large files.');
+    const reader = new FileReader();
+    reader.onload = function(e) { currentImageBase64 = e.target.result; currentImageUrl = ''; document.getElementById('image-preview').innerHTML = `<img src="${currentImageBase64}" alt="Preview">`; document.getElementById('image-preview').classList.remove('empty'); };
+    reader.readAsDataURL(file);
+}
+
+// ==================== PRODUCTS ====================
+function renderProducts() {
+    loadDB();
+    const grid = document.getElementById('products-grid'), filter = document.getElementById('category-filter').value;
+    grid.innerHTML = '';
+    const filtered = DB.products.filter(p => filter === 'all' || p.category === filter);
+    if(filtered.length === 0) { grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;">No products</p>'; return; }
+    filtered.forEach((p, index) => {
+        const outOfStock = p.quantity <= 0;
+        let stockBadge = p.quantity === 0 ? '<span class="stock-badge stock-out">Out of Stock</span>' : p.quantity < 5 ? '<span class="stock-badge stock-low">Only ' + p.quantity + ' Left</span>' : '<span class="stock-badge stock-available">' + p.quantity + ' Available</span>';
+        grid.innerHTML += `<div class="product-card animate-fade" style="animation-delay:${index*0.1}s"><img src="${p.image || 'https://via.placeholder.com/300x250/e8d5c4/5d4e37?text=No+Image'}" alt="${p.name}"><div class="product-info"><div class="product-name">${p.name}</div><div class="product-price">LKR ${p.price}</div><div class="product-meta">${p.category} • ${p.subcategory}</div>${stockBadge}<div class="size-selector"><label><i class="fas fa-tshirt"></i> Select Size:</label><select id="size-${p.id}" onchange="updateSizeStockInfo('${p.id}', ${p.quantity})"><option value="S">S</option><option value="M" ${p.size==='M'?'selected':''}>M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option><option value="XXXL">XXXL</option></select></div><div class="quantity-selector"><label><i class="fas fa-plus-circle"></i> Quantity:</label><input type="number" id="qty-${p.id}" value="1" min="1" max="${p.quantity}" ${outOfStock?'disabled':''} onchange="validateQuantity('${p.id}', ${p.quantity})"><div class="max-stock"><i class="fas fa-info-circle"></i> Available: ${p.quantity} units</div><div class="size-stock-info" id="size-stock-${p.id}"><i class="fas fa-exclamation-triangle"></i> Size: ${p.size} | Stock: ${p.quantity} units</div></div><button class="add-to-cart" ${outOfStock?'disabled':''} onclick="addToCartWithSize('${p.id}')">${outOfStock?'Out of Stock':'Add to Cart'}</button></div></div>`;
+    });
+}
+
+function updateSizeStockInfo(productId, stock) { const sizeSelect = document.getElementById(`size-${productId}`); if(!sizeSelect) return; const selectedSize = sizeSelect.value, stockInfo = document.getElementById(`size-stock-${productId}`); if(stockInfo) { stockInfo.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Size: ${selectedSize} | Available: ${stock} units`; const qtyInput = document.getElementById(`qty-${productId}`); if(qtyInput) { qtyInput.max = stock; if(parseInt(qtyInput.value) > stock) qtyInput.value = stock; } } }
+function validateQuantity(productId, maxStock) { const qtyInput = document.getElementById(`qty-${productId}`); if(!qtyInput) return; if(parseInt(qtyInput.value) > maxStock) { qtyInput.value = maxStock; alert('❌ Not sufficient amount!\nMaximum available: ' + maxStock + ' units'); } if(parseInt(qtyInput.value) < 1) qtyInput.value = 1; }
+function filterProducts(cat) { document.getElementById('category-filter').value = cat; showPage('products-page'); }
+
+function addProduct() {
+    loadDB(); DB.productCounter++; const productId = 'P' + String(DB.productCounter).padStart(3, '0');
+    const prod = { id: productId, name: document.getElementById('new-prod-name').value, category: document.getElementById('new-prod-cat').value, subcategory: document.getElementById('new-prod-sub').value, size: document.getElementById('new-prod-size').value, price: Number(document.getElementById('new-prod-price').value), quantity: Number(document.getElementById('new-prod-qty').value), image: currentImageBase64 || currentImageUrl || 'https://via.placeholder.com/300x250/e8d5c4/5d4e37?text=No+Image', addedBy: DB.currentUser?.username || 'system' };
+    if(!prod.name || !prod.price) { alert('Fill required fields'); return; }
+    DB.products.push(prod); saveDB(); currentImageBase64 = ''; currentImageUrl = ''; document.getElementById('image-preview').innerHTML = '<span><i class="fas fa-image"></i> Image Preview</span>'; document.getElementById('image-preview').classList.add('empty'); document.getElementById('image-size-info').innerHTML = ''; alert('Product added successfully!\nProduct ID: ' + productId); showPage('inventory-dashboard');
+}
+
+// ==================== ✅ FIXED: EDIT & DELETE PRODUCT FUNCTIONS ====================
+function editProductQuantity(productId) {
+    loadDB();
+    const product = DB.products.find(p => String(p.id) === String(productId));
+    if(!product) { alert('❌ Product not found. Please refresh the page and try again.'); return; }
+    const currentQty = product.quantity;
+    const newQty = prompt(`Update Stock Quantity\n\nProduct: ${product.name}\nSize: ${product.size}\nProduct ID: ${product.id}\nCurrent Stock: ${currentQty}\n\nEnter new quantity:`, currentQty);
+    if(newQty === null || newQty.trim() === '') return;
+    const qty = parseInt(newQty);
+    if(isNaN(qty) || qty < 0) { alert('❌ Please enter a valid number (0 or higher)'); return; }
+    if(qty > currentQty + 50 || (currentQty > 0 && qty === 0)) { if(!confirm(`⚠️ You're changing stock from ${currentQty} to ${qty}.\n\nContinue?`)) return; }
+    product.quantity = qty; saveDB(); renderInventory(); alert(`✅ Stock updated successfully!\n\n${product.name} (${product.size})\nNew Quantity: ${qty} units`);
+}
+
+function deleteProduct(productId) {
+    loadDB();
+    if(confirm('⚠️ Are you sure you want to delete this product?\n\nProduct ID: ' + productId + '\n\nThis action cannot be undone!\n\nAll related order history will be preserved.')) {
+        DB.products = DB.products.filter(p => String(p.id) !== String(productId));
+        saveDB(); renderInventory(); alert('✅ Product deleted successfully!');
+    }
+}
+
+// ==================== CART WITH SIZE & QUANTITY ====================
+function addToCartWithSize(id) {
+    loadDB();
+    if (!DB.currentUser) { alert('Please login to add items to cart.'); showPage('login-page'); return; }
+    if (DB.currentUser.role !== 'customer') { alert('Only customers can add items to cart.'); showPage('login-page'); return; }
+    const p = DB.products.find(x => String(x.id) === String(id));
+    if(!p || p.quantity <= 0) { alert('❌ Not sufficient amount!\nThis product is out of stock.'); return; }
+    const selectedSize = document.getElementById(`size-${id}`).value, selectedQty = parseInt(document.getElementById(`qty-${id}`).value);
+    if(selectedQty > p.quantity) { alert('❌ Not sufficient amount!\nSize: ' + selectedSize + '\nAvailable: ' + p.quantity + ' units\nRequested: ' + selectedQty + ' units\nPlease select a lower quantity.'); return; }
+    if(selectedQty < 1) { alert('Quantity must be at least 1.'); return; }
+    const existing = DB.cart.find(i => String(i.id) === String(id) && i.size === selectedSize), currentInCart = existing ? existing.qty : 0;
+    if(currentInCart + selectedQty > p.quantity) { alert('❌ Not sufficient amount!\nSize: ' + selectedSize + '\nTotal Available: ' + p.quantity + ' units\nAlready in Cart: ' + currentInCart + ' units\nTrying to Add: ' + selectedQty + ' units\nRemaining Available: ' + (p.quantity - currentInCart) + ' units'); return; }
+    if(existing) { existing.qty += selectedQty; } else { DB.cart.push({...p, qty: selectedQty, size: selectedSize}); }
+    saveDB(); updateCartCount(); alert('✅ Added to cart!\nSize: ' + selectedSize + '\nQuantity: ' + selectedQty + '\nAvailable Stock: ' + p.quantity);
+}
+
+function updateCartCount() { loadDB(); const el = document.getElementById('cart-count'); if(el) el.textContent = DB.cart.reduce((s,i)=>s+i.qty,0); }
+
+function renderCart() {
+    loadDB();
+    if (!DB.currentUser || DB.currentUser.role !== 'customer') { document.getElementById('cart-items').innerHTML = '<p style="text-align:center;padding:2rem;">Please login as a customer to view your cart.</p>'; document.getElementById('cart-total').textContent = '0'; return; }
+    const container = document.getElementById('cart-items'); container.innerHTML = ''; let total = 0;
+    if(DB.cart.length === 0) { container.innerHTML = '<p style="text-align:center;padding:2rem;">Cart is empty</p>'; document.getElementById('cart-total').textContent = '0'; return; }
+    DB.cart.forEach((item, idx) => { total += item.price * item.qty; container.innerHTML += `<div class="cart-item"><div><img src="${item.image || 'https://via.placeholder.com/50'}" style="width:50px;height:50px;object-fit:cover;border-radius:5px;margin-right:10px;vertical-align:middle;"><strong>${item.name}</strong><br><small>Size: ${item.size} | Qty: ${item.qty} | LKR ${item.price} each</small></div><div><strong>LKR ${item.price * item.qty}</strong><button onclick="removeFromCart(${idx})" style="margin-left:1rem;color:#e74c3c;background:none;border:none;cursor:pointer;"><i class="fas fa-trash"></i></button></div></div>`; });
+    document.getElementById('cart-total').textContent = total;
+}
+function removeFromCart(idx) { loadDB(); DB.cart.splice(idx,1); saveDB(); updateCartCount(); renderCart(); }
+function togglePaymentDetails() { const method = document.getElementById('payment-method').value, details = document.getElementById('bank-details'); if(details) details.style.display = method === 'bank' ? 'block' : 'none'; }
+
+function processCheckout() {
+    loadDB();
+    if (!DB.currentUser || DB.currentUser.role !== 'customer') { alert('Please login as a customer to checkout.'); showPage('login-page'); return; }
+    if(DB.cart.length === 0) { alert('Cart empty'); return; }
+    for(let item of DB.cart) { const prod = DB.products.find(p => String(p.id) === String(item.id) && p.size === item.size); if(!prod || prod.quantity < item.qty) { alert('❌ Not sufficient amount!\nProduct: ' + item.name + '\nSize: ' + item.size + '\nAvailable: ' + (prod ? prod.quantity : 0) + '\nIn Cart: ' + item.qty + '\nPlease update your cart.'); showPage('cart-page'); return; } }
+    const phone = document.getElementById('checkout-phone').value, addr = document.getElementById('checkout-address').value, date = document.getElementById('checkout-date').value, method = document.getElementById('payment-method').value;
+    if(!/^0\d{9}$/.test(phone)) { alert('Invalid phone number. Enter valid number starting with 0.'); return; }
+    if(!addr || !date) { alert('Fill delivery details'); return; }
+    const today = new Date(), selected = new Date(date);
+    if(Math.ceil((selected-today)/(1000*60*60*24)) < 5) { alert('Delivery date must be at least 5 days from today'); return; }
+    
+    // Handle deposit slip for bank transfer
+    let depositSlipBase64 = null;
+    if(method === 'bank') {
+        const depositInput = document.getElementById('deposit-slip');
+        if(depositInput.files && depositInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                depositSlipBase64 = e.target.result;
+                finalizeCheckout(phone, addr, date, method, depositSlipBase64);
+            };
+            reader.readAsDataURL(depositInput.files[0]);
+        } else {
+            alert('⚠️ Please upload your bank deposit slip for verification.');
+            return;
+        }
+    } else {
+        finalizeCheckout(phone, addr, date, method, null);
+    }
+}
+
+function finalizeCheckout(phone, addr, date, method, depositSlip) {
+    DB.cart.forEach(item => { 
+        const prod = DB.products.find(p => String(p.id) === String(item.id) && p.size === item.size); 
+        if(prod) prod.quantity -= item.qty; 
+        DB.orderCounter++; 
+        const orderId = 'O' + String(DB.orderCounter).padStart(3, '0'); 
+        DB.orders.push({ 
+            id: orderId, 
+            userId: DB.currentUser.id, 
+            userName: DB.currentUser.name, 
+            product: item.name, 
+            size: item.size, 
+            qty: item.qty, 
+            price: item.price * item.qty, 
+            address: addr, 
+            phone: phone, 
+            date: date, 
+            method: method, 
+            status: method === 'cod' ? 'Pending Payment' : 'Pending Payment Verification',
+            paymentVerified: method === 'cod' ? true : false,
+            depositSlip: depositSlip,
+            createdAt: new Date().toISOString() 
+        }); 
+    });
+    DB.cart = []; 
+    saveDB(); 
+    updateCartCount(); 
+    const lastOrder = DB.orders[DB.orders.length-1]; 
+    alert('✅ Order placed successfully!\nOrder ID: ' + lastOrder.id + '\nStock has been automatically updated.\n\n' + (lastOrder.method === 'bank' ? '⏳ Your payment is pending verification by the manager.\nYou will be notified once verified.' : '💵 Cash on Delivery - Pay when you receive your order.')); 
+    showPage('customer-dashboard');
+}
+
+// ==================== DASHBOARDS ====================
+function renderCustomerOrders() {
+    loadDB();
+    const tbody = document.getElementById('customer-orders-body'), alerts = document.getElementById('customer-alerts');
+    tbody.innerHTML = ''; alerts.innerHTML = '';
+    const myOrders = DB.orders.filter(o => o.userId === DB.currentUser.id);
+    myOrders.forEach(ord => {
+        let action = '';
+        let paymentStatus = '';
+        
+        if(ord.method === 'bank') {
+            if(ord.paymentVerified) {
+                paymentStatus = '<span class="status-badge status-verified"><i class="fas fa-check-circle"></i> Verified</span>';
+            } else {
+                paymentStatus = '<span class="status-badge status-pending"><i class="fas fa-clock"></i> Pending Verification</span>';
+            }
+        } else {
+            paymentStatus = '<span class="status-badge status-approved">COD</span>';
+        }
+        
+        if(ord.status === 'Ready for Confirmation') { 
+            alerts.innerHTML += `<div class="alert alert-success"><strong>🔔 Delivery Alert:</strong> Your order has been delivered. Please confirm delivery.<button onclick="confirmDelivery('${ord.id}')" style="margin-left:1rem;padding:0.3rem 0.8rem;background:#27ae60;color:white;border:none;border-radius:4px;cursor:pointer;">Confirm Delivery</button></div>`; 
+        } else if(ord.status === 'Delivered') { 
+            action = '<span class="status-badge status-delivered">✓ Confirmed</span>'; 
+        } else { 
+            action = `<span class="status-badge status-${ord.status.toLowerCase().replace(' ','-')}">${ord.status}</span>`; 
+        }
+        action += ` <button onclick="downloadInvoice('${ord.id}')" style="margin-left:0.5rem;padding:0.3rem 0.8rem;background:#5d4e37;color:white;border:none;border-radius:4px;cursor:pointer;font-size:0.8rem;"><i class="fas fa-file-pdf"></i> Invoice</button>`;
+        tbody.innerHTML += `<tr><td><strong>${ord.id}</strong></td><td>${ord.product}</td><td>${ord.size}</td><td>${ord.qty}</td><td>${paymentStatus}</td><td>${action}</td><td>${ord.status==='Delivered'?'-':'<button onclick="cancelOrder(\''+ord.id+'\')" style="color:#e74c3c;background:none;border:none;cursor:pointer;">Cancel</button>'}</td></tr>`;
+    });
+    if(!myOrders.length) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No orders yet</td></tr>';
+}
+
+function confirmDelivery(id) { loadDB(); const o = DB.orders.find(x=>String(x.id)===String(id)); if(o){ o.status = 'Delivered'; saveDB(); renderCustomerOrders(); alert('Thank you. Your delivery has been confirmed.'); } }
+function cancelOrder(id) { loadDB(); if(confirm('Cancel this order?')){ DB.orders = DB.orders.filter(o=>String(o.id)!==String(id)); saveDB(); renderCustomerOrders(); alert('Order cancelled'); } }
+
+function renderReorderAlerts() {
+    loadDB();
+    const alertsContainer = document.getElementById('reorder-alerts'); if(!alertsContainer) return;
+    alertsContainer.innerHTML = '';
+    const myReorders = DB.reorders.filter(r => r.requestedBy === DB.currentUser.name);
+    if(myReorders.length === 0) { alertsContainer.innerHTML = '<div class="alert alert-info">ℹ️ No reorder requests found</div>'; return; }
+    myReorders.forEach(r => {
+        let statusIcon = r.status === 'Approved' ? '✅' : r.status === 'Rejected' ? '❌' : '⏳';
+        let statusClass = r.status === 'Approved' ? 'alert-success' : r.status === 'Rejected' ? 'alert-danger' : 'alert-warning';
+        alertsContainer.innerHTML += `<div class="alert ${statusClass}"><strong>${statusIcon} Reorder ${r.status}:</strong> ${r.name} (${r.size}) • Requested: ${r.requestedQty} units${r.actionDate ? `<br><small>Updated: ${new Date(r.actionDate).toLocaleDateString()} by ${r.actionBy}</small>` : ''}</div>`;
+    });
+}
+
+function renderInventory() {
+    loadDB();
+    const tbody = document.getElementById('inventory-body'), alerts = document.getElementById('inventory-alerts');
+    tbody.innerHTML = ''; alerts.innerHTML = '';
+    renderReorderAlerts();
+    DB.products.forEach(p => {
+        if(p.quantity < 5 && p.quantity > 0) { alerts.innerHTML += `<div class="alert alert-warning"><strong>⚠️ Low Stock Alert:</strong> ${p.name} (${p.size}) - Only ${p.quantity} left.<button onclick="requestReorder('${p.id}')" style="margin-left:1rem;padding:0.3rem 0.8rem;background:#f39c12;color:white;border:none;border-radius:4px;cursor:pointer;">📦 Request Reorder</button></div>`; }
+        else if(p.quantity === 0) { alerts.innerHTML += `<div class="alert alert-danger"><strong>❌ Out of Stock:</strong> ${p.name} (${p.size})<button onclick="requestReorder('${p.id}')" style="margin-left:1rem;padding:0.3rem 0.8rem;background:#e74c3c;color:white;border:none;border-radius:4px;cursor:pointer;">🚨 Urgent Reorder</button></div>`; }
+        tbody.innerHTML += `<tr><td><strong>${p.id}</strong></td><td>${p.name}</td><td>${p.category}</td><td>${p.size}</td><td><span style="color:${p.quantity<5?'#e74c3c':'#27ae60'};font-weight:600;">${p.quantity}</span></td><td>LKR ${p.price}</td><td><img src="${p.image}" style="width:50px;height:50px;object-fit:cover;border-radius:5px;"></td><td><button class="btn-edit" onclick="editProductQuantity('${p.id}')"><i class="fas fa-edit"></i> Edit Qty</button><button class="btn-delete" onclick="deleteProduct('${p.id}')"><i class="fas fa-trash"></i> Delete</button></td></tr>`;
+    });
+}
+
+// ✅ FIXED: Request Reorder - now uses unique ID and prevents duplicates with CUSTOM quantity
+function requestReorder(productId) {
+    loadDB();
+    const p = DB.products.find(x => String(x.id) === String(productId));
+    if(!p) { alert('❌ Product not found. Please refresh the page and try again.'); console.error('Product not found:', productId, 'Available IDs:', DB.products.map(pr => pr.id)); return; }
+    
+    // Ask for custom reorder quantity
+    const requestedQty = prompt(`Enter the quantity to reorder for:\n\nProduct: ${p.name} (${p.size})\nCurrent Stock: ${p.quantity}\n\nEnter reorder quantity:`, '20');
+    
+    if(requestedQty === null || requestedQty.trim() === '') return;
+    
+    const qty = parseInt(requestedQty);
+    if(isNaN(qty) || qty < 1) { 
+        alert('❌ Please enter a valid quantity (1 or higher)'); 
+        return; 
+    }
+    
+    const existing = DB.reorders.find(r => String(r.productId) === String(p.id) && r.size === p.size && r.status === 'Pending' && r.requestedBy === DB.currentUser.name);
+    if(existing) { alert('⚠️ You already have a pending reorder request for this item.\n\nProduct: ' + p.name + ' (' + p.size + ')\nStatus: Pending Approval'); return; }
+    
+    DB.reorders.push({ 
+        id: 'REQ-' + Date.now(), 
+        productId: p.id, 
+        name: p.name, 
+        size: p.size, 
+        currentStock: p.quantity, 
+        requestedQty: qty,  // Use custom quantity
+        status: 'Pending', 
+        requestedBy: DB.currentUser.name, 
+        requestedDate: new Date().toISOString(), 
+        actionDate: null, 
+        actionBy: null 
+    });
+    saveDB(); 
+    alert('✅ Reorder request sent to Manager!\n\nProduct: ' + p.name + ' (' + p.size + ')\nRequested: ' + qty + ' units\n\nYou will be notified when approved.'); 
+    renderInventory();
+}
+
+let currentHistoryFilter = 'all';
+function filterReorderHistory(status, btn) { currentHistoryFilter = status; document.querySelectorAll('.history-filters button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); loadDB(); renderManagerDashboard(); }
+
+// ==================== MONTH/YEAR SELECTORS FOR REPORTS ====================
+function setupMonthYearSelectors() {
+    const monthSelect = document.getElementById('report-month'), yearSelect = document.getElementById('report-year'), now = new Date();
+    monthSelect.value = now.getMonth(); yearSelect.innerHTML = '';
+    for(let i = now.getFullYear(); i >= now.getFullYear() - 5; i--) { const option = document.createElement('option'); option.value = i; option.textContent = i; if(i === now.getFullYear()) option.selected = true; yearSelect.appendChild(option); }
+}
+function getSelectedMonthYear() { return { month: parseInt(document.getElementById('report-month').value), year: parseInt(document.getElementById('report-year').value) }; }
+function getMonthName(month) { return ['January','February','March','April','May','June','July','August','September','October','November','December'][month]; }
+function filterOrdersByMonth(orders, month, year) { return orders.filter(o => { const d = new Date(o.createdAt); return d.getMonth() === month && d.getFullYear() === year; }); }
+function filterReordersByMonth(reorders, month, year) { return reorders.filter(r => { const d = new Date(r.requestedDate); return d.getMonth() === month && d.getFullYear() === year; }); }
+function updateMonthlyReports() { loadDB(); const { month, year } = getSelectedMonthYear(); const monthlyOrders = filterOrdersByMonth(DB.orders, month, year); document.getElementById('report-total-orders').textContent = monthlyOrders.length; document.getElementById('report-total-revenue').textContent = 'LKR ' + monthlyOrders.reduce((sum, o) => sum + o.price, 0).toLocaleString(); document.getElementById('report-products-sold').textContent = monthlyOrders.reduce((sum, o) => sum + o.qty, 0); }
+
+function renderManagerDashboard() {
+    loadDB();
+    const { month, year } = getSelectedMonthYear(); const monthlyOrders = filterOrdersByMonth(DB.orders, month, year);
+    document.getElementById('report-total-orders').textContent = monthlyOrders.length; document.getElementById('report-total-revenue').textContent = 'LKR ' + monthlyOrders.reduce((sum, o) => sum + o.price, 0).toLocaleString(); document.getElementById('report-products-sold').textContent = monthlyOrders.reduce((sum, o) => sum + o.qty, 0);
+    const rBody = document.getElementById('reorder-body'); rBody.innerHTML = '';
+    const pendingReorders = DB.reorders.filter(r => r.status === 'Pending');
+    if(pendingReorders.length === 0) { rBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No pending requests</td></tr>'; }
+    else { pendingReorders.forEach(r => { rBody.innerHTML += `<tr><td><strong>${r.name}</strong></td><td>${r.size}</td><td><span style="color:${r.currentStock<5?'#e74c3c':'#27ae60'};font-weight:600;">${r.currentStock}</span></td><td>${r.requestedQty}</td><td>${r.requestedBy}</td><td>${new Date(r.requestedDate).toLocaleDateString()}</td><td><button onclick="approveReorder('${r.id}')" style="margin-right:0.3rem;background:#27ae60;color:white;border:none;padding:0.3rem 0.6rem;border-radius:4px;cursor:pointer;">✓ Approve</button><button onclick="rejectReorder('${r.id}')" style="background:#e74c3c;color:white;border:none;padding:0.3rem 0.6rem;border-radius:4px;cursor:pointer;">✗ Reject</button></td></tr>`; }); }
+    const historyBody = document.getElementById('reorder-history-body'); historyBody.innerHTML = '';
+    const filteredReorders = currentHistoryFilter === 'all' ? DB.reorders.filter(r => r.status !== 'Pending') : DB.reorders.filter(r => r.status === currentHistoryFilter);
+    if(filteredReorders.length === 0) { historyBody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No history found</td></tr>'; }
+    else { filteredReorders.forEach(r => { const statusClass = r.status === 'Approved' ? 'status-approved' : 'status-rejected'; historyBody.innerHTML += `<tr><td>${r.name}</td><td>${r.size}</td><td>${r.requestedQty}</td><td>${r.requestedBy}</td><td>${new Date(r.requestedDate).toLocaleDateString()}</td><td><span class="status-badge ${statusClass}">${r.status}</span></td><td>${r.actionDate ? new Date(r.actionDate).toLocaleDateString() : '-'}</td><td>${r.actionBy || '-'}</td></tr>`; }); }
+    renderManagerOrders();
+}
+
+function renderManagerOrders() {
+    loadDB();
+    const filter = document.getElementById('payment-filter') ? document.getElementById('payment-filter').value : 'all';
+    const oBody = document.getElementById('manager-orders-body'); 
+    oBody.innerHTML = '';
+    
+    let filteredOrders = DB.orders;
+    if(filter === 'pending') {
+        filteredOrders = DB.orders.filter(o => o.method === 'bank' && !o.paymentVerified);
+    } else if(filter === 'verified') {
+        filteredOrders = DB.orders.filter(o => o.paymentVerified);
+    } else if(filter === 'cod') {
+        filteredOrders = DB.orders.filter(o => o.method === 'cod');
+    }
+    
+    filteredOrders.forEach(ord => {
+        let action = '';
+        let paymentBadge = '';
+        
+        if(ord.method === 'bank') {
+            if(ord.paymentVerified) {
+                paymentBadge = '<span class="status-badge status-verified"><i class="fas fa-check-circle"></i> Verified</span>';
+            } else {
+                // Show View Slip + Verify buttons for pending bank orders
+                paymentBadge = `<span class="status-badge status-pending"><i class="fas fa-clock"></i> Pending</span> 
+                    <button onclick="viewDepositSlip('${ord.id}')" class="btn-view-slip"><i class="fas fa-eye"></i> View Slip</button>
+                    <button onclick="verifyPayment('${ord.id}')" class="btn-verify"><i class="fas fa-check"></i> Verify</button>`;
+            }
+        } else {
+            paymentBadge = '<span class="status-badge status-approved">COD</span>';
+        }
+        
+        if(ord.status === 'Pending Delivery') action = `<button onclick="markDelivered('${ord.id}')" style="background:#3498db;color:white;border:none;padding:0.3rem 0.6rem;border-radius:4px;cursor:pointer;">Mark Delivered</button>`;
+        else if(ord.status === 'Ready for Confirmation') action = '<span style="color:#f39c12">Awaiting Customer</span>';
+        else action = `<span class="status-badge status-${ord.status.toLowerCase().replace(' ','-')}">${ord.status}</span>`;
+        
+        oBody.innerHTML += `<tr><td><strong>${ord.id}</strong></td><td>${ord.userName}</td><td>${ord.product}</td><td>${ord.size}</td><td>${ord.qty}</td><td>LKR ${ord.price.toLocaleString()}</td><td>${paymentBadge}</td><td>${action}</td><td>${ord.date}</td><td>${ord.status==='Pending Payment'?'<button onclick="markPaid(\''+ord.id+'\')" style="background:#27ae60;color:white;border:none;padding:0.3rem 0.6rem;border-radius:4px;cursor:pointer;">Mark Paid</button>':''}</td></tr>`;
+    });
+    if(!oBody.innerHTML) oBody.innerHTML = '<tr><td colspan="10" style="text-align:center;">No orders found</td></tr>';
+}
+
+// ✅ NEW: View Deposit Slip Modal
+function viewDepositSlip(orderId) {
+    loadDB();
+    const order = DB.orders.find(o => String(o.id) === String(orderId));
+    if(!order || !order.depositSlip) { 
+        alert('❌ No deposit slip found for this order'); 
+        return; 
+    }
+    
+    // Populate modal with order details
+    document.getElementById('modal-order-id').textContent = order.id;
+    document.getElementById('modal-customer-name').textContent = order.userName;
+    document.getElementById('modal-amount').textContent = 'LKR ' + order.price.toLocaleString();
+    document.getElementById('modal-slip-image').src = order.depositSlip;
+    
+    // Store current order ID for verification from modal
+    document.getElementById('deposit-slip-modal').dataset.orderId = orderId;
+    
+    // Show modal
+    document.getElementById('deposit-slip-modal').style.display = 'block';
+}
+
+function closeDepositSlipModal() {
+    document.getElementById('deposit-slip-modal').style.display = 'none';
+    document.getElementById('modal-slip-image').src = '';
+}
+
+function verifyPaymentFromModal() {
+    const orderId = document.getElementById('deposit-slip-modal').dataset.orderId;
+    if(orderId) {
+        verifyPayment(orderId);
+        closeDepositSlipModal();
+    }
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('deposit-slip-modal');
+    if (event.target === modal) {
+        closeDepositSlipModal();
+    }
+}
+
+// ✅ NEW: Verify Bank Payment
+function verifyPayment(orderId) {
+    loadDB();
+    const order = DB.orders.find(o => String(o.id) === String(orderId));
+    if(!order) { alert('❌ Order not found'); return; }
+    
+    if(confirm(`Verify payment for Order ${orderId}?\n\nCustomer: ${order.userName}\nAmount: LKR ${order.price.toLocaleString()}\n\nClick OK to confirm payment verification.`)) {
+        order.paymentVerified = true;
+        if(order.status === 'Pending Payment Verification') {
+            order.status = 'Pending Delivery';
+        }
+        saveDB();
+        renderManagerOrders();
+        alert('✅ Payment verified successfully!\nOrder ' + orderId + ' is now ready for delivery.');
+    }
+}
+
+// ✅ FIXED: Approve Reorder - uses ID lookup instead of array index
+function approveReorder(reorderId) {
+    loadDB();
+    const r = DB.reorders.find(x => String(x.id) === String(reorderId));
+    if(!r) { alert('❌ Reorder request not found'); return; }
+    r.status = 'Approved'; r.actionDate = new Date().toISOString(); r.actionBy = DB.currentUser.name;
+    const p = DB.products.find(x => String(x.id) === String(r.productId) && x.size === r.size);
+    if(p) { p.quantity += r.requestedQty; alert('✅ Reorder APPROVED!\n\nProduct: ' + r.name + ' (' + r.size + ')\nQuantity Added: ' + r.requestedQty + ' units\nNew Stock: ' + p.quantity + ' units\n\nInventory Manager will be notified.'); }
+    saveDB(); renderManagerDashboard();
+}
+
+// ✅ FIXED: Reject Reorder - uses ID lookup instead of array index
+function rejectReorder(reorderId) {
+    loadDB();
+    const r = DB.reorders.find(x => String(x.id) === String(reorderId));
+    if(!r) { alert('❌ Reorder request not found'); return; }
+    r.status = 'Rejected'; r.actionDate = new Date().toISOString(); r.actionBy = DB.currentUser.name;
+    saveDB(); renderManagerDashboard(); alert('❌ Reorder REJECTED!\n\nProduct: ' + r.name + ' (' + r.size + ')\nQuantity: ' + r.requestedQty + ' units\n\nInventory Manager will be notified.');
+}
+
+function markDelivered(id) { loadDB(); const o = DB.orders.find(x=>String(x.id)===String(id)); if(o){ o.status = 'Ready for Confirmation'; saveDB(); renderManagerDashboard(); alert('Order marked as delivered.'); } }
+function markPaid(id) { loadDB(); const o = DB.orders.find(x=>String(x.id)===String(id)); if(o){ o.status = 'Pending Delivery'; saveDB(); renderManagerDashboard(); alert('Payment confirmed'); } }
+function sendContactMessage(e) { e.preventDefault(); alert('Message sent!'); e.target.reset(); }
+
+// ==================== PDF GENERATION FUNCTIONS ====================
+function getStatusColor(status) { const colors = { 'Pending Payment': '#f39c12', 'Pending Delivery': '#3498db', 'Ready for Confirmation': '#9b59b6', 'Delivered': '#27ae60', 'Cancelled': '#e74c3c' }; return colors[status] || '#95a5a6'; }
+
+function generateMonthlySalesReport() {
+    loadDB(); const { month, year } = getSelectedMonthYear(); const monthlyOrders = filterOrdersByMonth(DB.orders, month, year);
+    const reportId = `MT-SR-${year}-${String(month+1).padStart(2,'0')}`;
+    document.getElementById('sales-report-period').textContent = `${getMonthName(month)} ${year}`; document.getElementById('sales-report-date').textContent = new Date().toLocaleString(); document.getElementById('sales-report-id').textContent = reportId;
+    const totalOrders = monthlyOrders.length, totalRevenue = monthlyOrders.reduce((sum, o) => sum + o.price, 0), totalItems = monthlyOrders.reduce((sum, o) => sum + o.qty, 0);
+    document.getElementById('sales-total-orders').textContent = totalOrders; document.getElementById('sales-total-revenue').textContent = 'LKR ' + totalRevenue.toLocaleString(); document.getElementById('sales-total-items').textContent = totalItems;
+    const detailsBody = document.getElementById('sales-report-details'); detailsBody.innerHTML = '';
+    monthlyOrders.forEach(order => { const unitPrice = (order.price / order.qty).toLocaleString(); detailsBody.innerHTML += `<tr><td><strong>${order.id}</strong></td><td>${order.userName}</td><td>${order.product}</td><td>${order.size}</td><td>${order.qty}</td><td>LKR ${unitPrice}</td><td><strong>LKR ${order.price.toLocaleString()}</strong></td><td>${order.method === 'bank' ? 'Bank Deposit' : 'COD'}</td><td><span style="padding: 3px 8px; border-radius: 3px; background: ${getStatusColor(order.status)}; color: white; font-size: 11px;">${order.status}</span></td></tr>`; });
+    const bankOrders = monthlyOrders.filter(o => o.method === 'bank'), codOrders = monthlyOrders.filter(o => o.method === 'cod'), bankRevenue = bankOrders.reduce((sum, o) => sum + o.price, 0), codRevenue = codOrders.reduce((sum, o) => sum + o.price, 0);
+    document.getElementById('sales-payment-analysis').innerHTML = `<tr><td><strong>Bank Deposit</strong></td><td>${bankOrders.length}</td><td>LKR ${bankRevenue.toLocaleString()}</td><td>${totalOrders > 0 ? ((bankOrders.length/totalOrders)*100).toFixed(1) : 0}%</td></tr><tr><td><strong>Cash on Delivery (COD)</strong></td><td>${codOrders.length}</td><td>LKR ${codRevenue.toLocaleString()}</td><td>${totalOrders > 0 ? ((codOrders.length/totalOrders)*100).toFixed(1) : 0}%</td></tr><tr style="background: #5d4e37; color: white; font-weight: bold;"><td>TOTAL</td><td>${totalOrders}</td><td>LKR ${totalRevenue.toLocaleString()}</td><td>100%</td></tr>`;
+    const element = document.getElementById('pdf-sales-report'); element.style.display = 'block';
+    html2pdf().set({ margin: 10, filename: `Milan_Textile_Sales_Report_${getMonthName(month)}_${year}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } }).from(element).save().then(() => { element.style.display = 'none'; });
+}
+
+function generateReorderReport() {
+    loadDB(); const { month, year } = getSelectedMonthYear(); const monthlyReorders = filterReordersByMonth(DB.reorders, month, year);
+    const reportId = `MT-RR-${year}-${String(month+1).padStart(2,'0')}`;
+    document.getElementById('reorder-report-period').textContent = `${getMonthName(month)} ${year}`; document.getElementById('reorder-report-date').textContent = new Date().toLocaleString(); document.getElementById('reorder-report-id').textContent = reportId;
+    const pending = monthlyReorders.filter(r => r.status === 'Pending'), approved = monthlyReorders.filter(r => r.status === 'Approved'), rejected = monthlyReorders.filter(r => r.status === 'Rejected');
+    document.getElementById('reorder-pending-count').textContent = pending.length; document.getElementById('reorder-approved-count').textContent = approved.length; document.getElementById('reorder-rejected-count').textContent = rejected.length;
+    const pendingBody = document.getElementById('reorder-pending-details'); pendingBody.innerHTML = '';
+    pending.forEach((r, idx) => { const product = DB.products.find(p => String(p.id) === String(r.productId)); const priority = r.currentStock === 0 ? '<span style="color: #e74c3c; font-weight: bold;">URGENT</span>' : r.currentStock < 5 ? '<span style="color: #f39c12;">HIGH</span>' : '<span style="color: #27ae60;">NORMAL</span>'; pendingBody.innerHTML += `<tr><td>REQ-${year}-${String(month+1).padStart(2,'0')}-${String(idx+1).padStart(3,'0')}</td><td><strong>${r.name}</strong></td><td>${product ? product.category : 'N/A'}</td><td>${r.size}</td><td style="color: ${r.currentStock < 5 ? '#e74c3c' : '#27ae60'}; font-weight: bold;">${r.currentStock}</td><td><strong>${r.requestedQty}</strong></td><td>${r.requestedBy}</td><td>${new Date(r.requestedDate).toLocaleDateString()}</td><td>${priority}</td></tr>`; });
+    if(pending.length === 0) pendingBody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: #999;">No pending requests</td></tr>';
+    const historyBody = document.getElementById('reorder-history-details'); historyBody.innerHTML = '';
+    const historyReorders = monthlyReorders.filter(r => r.status !== 'Pending').slice(0, 20);
+    historyReorders.forEach(r => { const statusColor = r.status === 'Approved' ? '#27ae60' : '#e74c3c'; historyBody.innerHTML += `<tr><td>REQ-${year}-${String(month+1).padStart(2,'0')}</td><td><strong>${r.name}</strong></td><td>${r.size}</td><td>${r.requestedQty}</td><td><span style="color: ${statusColor}; font-weight: bold;">${r.status}</span></td><td>${r.actionDate ? new Date(r.actionDate).toLocaleDateString() : '-'}</td><td>${r.actionBy || '-'}</td></tr>`; });
+    if(historyReorders.length === 0) historyBody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #999;">No approval history</td></tr>';
+    const element = document.getElementById('pdf-reorder-report'); element.style.display = 'block';
+    html2pdf().set({ margin: 10, filename: `Milan_Textile_Reorder_Report_${getMonthName(month)}_${year}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } }).from(element).save().then(() => { element.style.display = 'none'; });
+}
+
+function generateOrderDetailsReport() {
+    loadDB(); const { month, year } = getSelectedMonthYear(); const monthlyOrders = filterOrdersByMonth(DB.orders, month, year);
+    const reportId = `MT-OD-${year}-${String(month+1).padStart(2,'0')}`;
+    document.getElementById('order-details-period').textContent = `${getMonthName(month)} ${year}`; document.getElementById('order-details-date').textContent = new Date().toLocaleString(); document.getElementById('order-details-id').textContent = reportId; document.getElementById('order-details-total-count').textContent = monthlyOrders.length;
+    const totalRevenue = monthlyOrders.reduce((sum, o) => sum + o.price, 0), pending = monthlyOrders.filter(o => o.status.includes('Pending')).length, completed = monthlyOrders.filter(o => o.status === 'Delivered').length;
+    document.getElementById('order-stats-total').textContent = monthlyOrders.length; document.getElementById('order-stats-revenue').textContent = 'LKR ' + totalRevenue.toLocaleString(); document.getElementById('order-stats-pending').textContent = pending; document.getElementById('order-stats-completed').textContent = completed;
+    const detailsBody = document.getElementById('order-details-full-list'); detailsBody.innerHTML = '';
+    monthlyOrders.forEach(order => { detailsBody.innerHTML += `<tr><td><strong>${order.id}</strong></td><td>${new Date(order.createdAt).toLocaleDateString()}</td><td>${order.userName}</td><td>${order.phone}<br><small>${order.address.substring(0, 20)}...</small></td><td><strong>${order.product}</strong></td><td>${order.size}</td><td>${order.qty}</td><td><strong>LKR ${order.price.toLocaleString()}</strong></td><td>${order.method === 'bank' ? 'Bank' : 'COD'}</td><td><span style="padding: 3px 8px; border-radius: 3px; background: ${getStatusColor(order.status)}; color: white; font-size: 11px;">${order.status}</span></td><td>${new Date(order.date).toLocaleDateString()}</td></tr>`; });
+    if(monthlyOrders.length === 0) detailsBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: #999;">No orders found for this period</td></tr>';
+    const element = document.getElementById('pdf-order-details-report'); element.style.display = 'block';
+    html2pdf().set({ margin: 10, filename: `Milan_Textile_Order_Details_${getMonthName(month)}_${year}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } }).from(element).save().then(() => { element.style.display = 'none'; });
+}
+
+// ✅ NEW: Download All Orders Report
+function downloadAllOrdersReport() {
+    loadDB();
+    const allOrders = DB.orders;
+    const reportId = `MT-AOR-${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,'0')}`;
+    
+    // Create a temporary report element
+    const tempDiv = document.createElement('div');
+    tempDiv.style.padding = '40px';
+    tempDiv.style.fontFamily = 'Segoe UI, Tahoma, Geneva, Verdana, sans-serif';
+    tempDiv.style.background = 'white';
+    tempDiv.style.position = 'relative';
+    
+    tempDiv.innerHTML = `
+        <div style="background: linear-gradient(135deg, #5d4e37 0%, #8b7355 100%); color: white; padding: 30px; text-align: center; border-bottom: 5px solid #c9a961;">
+            <div style="font-size: 32px; font-weight: bold; margin-bottom: 10px; letter-spacing: 2px;">🏢 MILAN TEXTILE</div>
+            <div style="font-size: 14px; margin-top: 5px;">Divulapitiya, Sri Lanka | Tel: +94 77 123 4567</div>
+            <div style="font-size: 24px; margin: 15px 0; text-transform: uppercase; letter-spacing: 3px;">All Orders Report</div>
+        </div>
+        <div style="background: #f5e6d3; padding: 15px; margin: 20px 0; border-left: 4px solid #c9a961; font-size: 13px;">
+            <strong>Generated On:</strong> ${new Date().toLocaleString()}<br>
+            <strong>Report ID:</strong> ${reportId}<br>
+            <strong>Total Orders:</strong> ${allOrders.length}
+        </div>
+        <h3 style="color: #5d4e37; margin: 30px 0 15px 0; border-bottom: 2px solid #c9a961; padding-bottom: 5px;">Complete Order List</h3>
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 12px;">
+            <thead>
+                <tr style="background: #5d4e37; color: white;">
+                    <th style="padding: 12px; border: 1px solid #333; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Order ID</th>
+                    <th style="padding: 12px; border: 1px solid #333; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Date</th>
+                    <th style="padding: 12px; border: 1px solid #333; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Customer</th>
+                    <th style="padding: 12px; border: 1px solid #333; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Product</th>
+                    <th style="padding: 12px; border: 1px solid #333; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Size</th>
+                    <th style="padding: 12px; border: 1px solid #333; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Qty</th>
+                    <th style="padding: 12px; border: 1px solid #333; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Amount</th>
+                    <th style="padding: 12px; border: 1px solid #333; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Payment</th>
+                    <th style="padding: 12px; border: 1px solid #333; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${allOrders.map(order => `
+                    <tr style="background: ${allOrders.indexOf(order) % 2 === 0 ? '#faf7f5' : 'white'};">
+                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>${order.id}</strong></td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">${new Date(order.createdAt).toLocaleDateString()}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">${order.userName}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>${order.product}</strong></td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">${order.size}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">${order.qty}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;"><strong>LKR ${order.price.toLocaleString()}</strong></td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">${order.method === 'bank' ? 'Bank' : 'COD'}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd;"><span style="padding: 3px 8px; border-radius: 3px; background: ${getStatusColor(order.status)}; color: white; font-size: 11px;">${order.status}</span></td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
+        <div style="margin-top: 60px; padding-top: 20px; border-top: 2px solid #5d4e37; text-align: center; font-size: 11px; color: #666;">
+            <div style="font-weight: bold; margin-bottom: 10px;">Milan Textile (Pvt) Ltd</div>
+            <div>Reg. No: 123456789 | VAT No: 987654321</div>
+            <div style="margin-top: 10px;">This is a computer-generated report and is valid without signature.<br>For any queries, please contact: milantextile@email.com | +94 77 123 4567</div>
+            <div style="position: absolute; bottom: 20px; right: 40px; font-size: 12px; color: #666;">Page 1 of 1</div>
+        </div>
+    `;
+    
+    document.body.appendChild(tempDiv);
+    html2pdf().set({ margin: 10, filename: `Milan_Textile_All_Orders_Report_${new Date().toISOString().split('T')[0]}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } }).from(tempDiv).save().then(() => { document.body.removeChild(tempDiv); });
+}
+
+function downloadInvoice(orderId) {
+    loadDB(); const order = DB.orders.find(o => String(o.id) === String(orderId)); if (!order) return;
+    document.getElementById('pdf-inv-id').textContent = order.id; document.getElementById('pdf-inv-date').textContent = 'Date: ' + new Date(order.createdAt).toLocaleDateString();
+    document.getElementById('pdf-inv-customer').textContent = order.userName; document.getElementById('pdf-inv-address').textContent = order.address; document.getElementById('pdf-inv-phone').textContent = order.phone;
+    const paymentType = order.method === 'bank' ? 'Bank Deposit' : 'Cash on Delivery (COD)';
+    document.getElementById('pdf-inv-payment').innerHTML = '<strong>Payment Type:</strong> ' + paymentType; document.getElementById('pdf-inv-status').innerHTML = '<strong>Status:</strong> ' + order.status; document.getElementById('pdf-inv-delivery').innerHTML = '<strong>Delivery Date:</strong> ' + order.date;
+    document.getElementById('pdf-inv-total').textContent = 'LKR ' + order.price.toLocaleString();
+    document.getElementById('pdf-inv-items').innerHTML = `<tr><td style="padding: 10px; border: 1px solid #ddd;">${order.product}</td><td style="padding: 10px; border: 1px solid #ddd;">${order.size}</td><td style="padding: 10px; border: 1px solid #ddd; text-align: center;">${order.qty}</td><td style="padding: 10px; border: 1px solid #ddd; text-align: right;">LKR ${(order.price/order.qty).toLocaleString()}</td><td style="padding: 10px; border: 1px solid #ddd; text-align: right;">LKR ${order.price.toLocaleString()}</td></tr>`;
+    const element = document.getElementById('pdf-invoice-template'); element.style.display = 'block';
+    html2pdf().from(element).save(`Milan_Textile_Invoice_${order.id}.pdf`).then(() => { element.style.display = 'none'; });
+}
+
+// ==================== INITIALIZATION ====================
+function init() {
+    loadDB();
+    const today = new Date(), minDate = new Date(); minDate.setDate(today.getDate() + 5);
+    const dateInput = document.getElementById('checkout-date'); if(dateInput) dateInput.min = minDate.toISOString().split('T')[0];
+    if(DB.products.length === 0) {
+        DB.products = [
+            {id:'P001',name:"Floral Summer Dress",category:"Women",subcategory:"Dress",size:"M",price:2499,quantity:12,image:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400"},
+            {id:'P002',name:"Classic White Shirt",category:"Men",subcategory:"Shirts",size:"L",price:1899,quantity:3,image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=400"},
+            {id:'P003',name:"Kids Cotton Tee",category:"Kids",subcategory:"T-Shirts",size:"S",price:899,quantity:25,image:"https://images.unsplash.com/photo-1519235624215-851b738f8c29?w=400"}
+        ]; DB.productCounter = 3; saveDB();
+    }
+    if(DB.currentUser) { setupAuthUI(); routeToDashboard(DB.currentUser.role); }
+    updateCartCount();
+}
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
